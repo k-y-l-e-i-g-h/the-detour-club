@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { StampLabel } from "@/components/collage/StampLabel";
+import { RouteBadge } from "@/components/arcade/RouteBadge";
+import { StreetSign } from "@/components/arcade/StreetSign";
 import { SaveButton } from "@/components/SaveButton";
 import { ShareButton } from "@/components/ShareButton";
 import { places } from "@/data";
 import { getPlaceBySlug } from "@/lib/filters";
-import { CATEGORY_LABELS, PRICE_LABELS } from "@/lib/types";
+import { CATEGORY_ROUTE } from "@/lib/theme";
+import { PRICE_LABELS } from "@/lib/types";
 
 type PlacePageProps = {
   params: Promise<{ slug: string }>;
@@ -20,17 +22,18 @@ export default async function PlacePage({ params }: PlacePageProps) {
   const { slug } = await params;
   const place = getPlaceBySlug(places, slug);
   if (!place) notFound();
+  const route = CATEGORY_ROUTE[place.category];
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-10 md:px-6 md:py-14">
       <Link
         href="/explore"
-        className="text-sm font-semibold text-forest underline underline-offset-4"
+        className="font-mono text-xs font-bold uppercase tracking-widest text-sign underline underline-offset-4"
       >
         ← Back to explore
       </Link>
 
-      <div className="relative mt-5 aspect-[16/10] overflow-hidden bg-sand shadow-[8px_10px_0_rgba(37,43,41,0.12)]">
+      <div className="relative mt-5 aspect-[16/10] overflow-hidden border-4 border-asphalt bg-sand shadow-[8px_8px_0_#172923]">
         <Image
           src={place.imageUrl}
           alt={place.name}
@@ -39,18 +42,22 @@ export default async function PlacePage({ params }: PlacePageProps) {
           sizes="(max-width: 768px) 100vw, 960px"
           priority
         />
+        <div className="absolute left-3 top-3">
+          <StreetSign tone="green">{place.neighborhood}</StreetSign>
+        </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <StampLabel variant="forest">{place.neighborhood}</StampLabel>
-            <span className="label-caps !inline">
-              {place.borough} · {CATEGORY_LABELS[place.category]} ·{" "}
-              {PRICE_LABELS[place.priceLevel]}
+            <RouteBadge letter={route.letter} className={route.color} />
+            <span className="font-mono text-[10px] uppercase tracking-widest text-asphalt/50">
+              {place.borough} · {route.label} · {PRICE_LABELS[place.priceLevel]}
             </span>
           </div>
-          <h1 className="mt-3 font-serif text-4xl md:text-5xl">{place.name}</h1>
+          <h1 className="mt-3 font-display text-4xl leading-none md:text-5xl">
+            {place.name}
+          </h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <SaveButton id={place.id} type="place" />
@@ -60,12 +67,12 @@ export default async function PlacePage({ params }: PlacePageProps) {
 
       <div className="mt-8 grid gap-8 md:grid-cols-[1.4fr_0.8fr]">
         <div className="space-y-5">
-          <p className="text-lg leading-relaxed text-ink/80">
+          <p className="text-lg leading-relaxed text-asphalt/80">
             {place.description}
           </p>
-          <div className="border-l-4 border-coral bg-sand/40 px-4 py-3">
-            <p className="label-caps text-coral">Why we love it</p>
-            <p className="mt-1 text-ink/80">{place.whyWeLoveIt}</p>
+          <div className="border-4 border-asphalt bg-taxi px-4 py-3 shadow-[4px_4px_0_#172923]">
+            <p className="font-pixel text-[8px] text-asphalt/70">WHY WE LOVE IT</p>
+            <p className="mt-1 text-asphalt">{place.whyWeLoveIt}</p>
           </div>
           <div>
             <p className="label-caps mb-2">Best for</p>
@@ -83,7 +90,7 @@ export default async function PlacePage({ params }: PlacePageProps) {
               {place.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="bg-sand px-2 py-1 text-xs font-semibold uppercase tracking-wide text-ink/70"
+                  className="border border-asphalt/20 bg-concrete px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-asphalt/70"
                 >
                   {tag}
                 </span>
@@ -92,10 +99,10 @@ export default async function PlacePage({ params }: PlacePageProps) {
           </div>
         </div>
 
-        <aside className="h-fit border-2 border-ink/15 bg-paper p-5">
-          <p className="label-caps">Details</p>
-          <p className="mt-3 text-sm text-ink/80">{place.address}</p>
-          <p className="mt-2 text-xs text-ink/50">
+        <aside className="h-fit border-4 border-asphalt bg-sign p-5 text-white shadow-[5px_5px_0_#172923]">
+          <p className="font-pixel text-[8px] text-taxi">STOP INFO</p>
+          <p className="mt-3 text-sm">{place.address}</p>
+          <p className="mt-2 font-mono text-[10px] text-white/60">
             Hours change — check the business for current info.
           </p>
           <div className="mt-5 flex flex-col gap-2">
@@ -103,18 +110,18 @@ export default async function PlacePage({ params }: PlacePageProps) {
               href={place.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-primary text-center"
+              className="btn-secondary text-center"
             >
-              Directions
+              DIRECTIONS →
             </a>
             {place.website ? (
               <a
                 href={place.website}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-secondary text-center"
+                className="border-2 border-white px-3 py-2 text-center font-display text-xs tracking-wide text-white"
               >
-                Website
+                WEBSITE
               </a>
             ) : null}
           </div>

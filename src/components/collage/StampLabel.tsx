@@ -1,3 +1,5 @@
+import { StreetSign } from "@/components/arcade/StreetSign";
+
 type StampLabelProps = {
   children: React.ReactNode;
   className?: string;
@@ -5,25 +7,29 @@ type StampLabelProps = {
   variant?: "ink" | "forest" | "coral" | "mustard";
 };
 
-const variants = {
-  ink: "border-ink text-ink",
-  forest: "border-forest text-forest",
-  coral: "border-coral text-coral",
-  mustard: "border-mustard text-ink",
-};
+const map = {
+  ink: "dark",
+  forest: "green",
+  coral: "red",
+  mustard: "yellow",
+} as const;
 
+/** @deprecated Prefer StreetSign — kept as a thin alias for older call sites */
 export function StampLabel({
   children,
   className = "",
-  rotate = -3,
+  rotate = 0,
   variant = "ink",
 }: StampLabelProps) {
   return (
-    <span
-      className={`inline-block border-2 border-dashed px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[0.18em] ${variants[variant]} ${className}`}
-      style={{ transform: `rotate(${rotate}deg)` }}
+    <StreetSign
+      tone={map[variant]}
+      className={className}
+      // rotate ignored in new system; kept for API compat
     >
-      {children}
-    </span>
+      <span style={rotate ? { display: "inline-block", transform: `rotate(${rotate}deg)` } : undefined}>
+        {children}
+      </span>
+    </StreetSign>
   );
 }

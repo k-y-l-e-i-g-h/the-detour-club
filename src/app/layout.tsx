@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import {
+  Archivo_Black,
+  DM_Sans,
+  Press_Start_2P,
+  Space_Mono,
+} from "next/font/google";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
@@ -9,8 +14,20 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-const dmSerif = DM_Serif_Display({
-  variable: "--font-dm-serif",
+const archivo = Archivo_Black({
+  variable: "--font-archivo",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const spaceMono = Space_Mono({
+  variable: "--font-space-mono",
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+
+const pressStart = Press_Start_2P({
+  variable: "--font-pixel",
   weight: "400",
   subsets: ["latin"],
 });
@@ -18,7 +35,7 @@ const dmSerif = DM_Serif_Display({
 export const metadata: Metadata = {
   title: "The Detour Club · NYC",
   description:
-    "A curated NYC discovery guide. Find somewhere worth going — then take the scenic route.",
+    "A playful NYC discovery game. Find somewhere worth going — then take the scenic route.",
 };
 
 export default function RootLayout({
@@ -29,22 +46,35 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${dmSerif.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${archivo.variable} ${spaceMono.variable} ${pressStart.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
-        <footer className="print:hidden border-t border-ink/10 px-4 py-8 text-center text-sm text-ink/50 md:px-6">
-          <p className="font-serif text-lg text-ink/70">the detour club.</p>
-          <p className="mt-1">Take the long way. Find the good stuff.</p>
-          <p className="mt-3">
+        <footer className="print:hidden border-t-4 border-asphalt bg-asphalt px-4 py-10 text-concrete md:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
+            <p className="font-display text-2xl tracking-wide text-taxi">
+              THE DETOUR CLUB
+            </p>
+            <p className="font-mono text-xs uppercase tracking-widest text-concrete/70">
+              Take the long way. Find the good stuff. · NYC
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              <span className="route-badge bg-sign text-white">1</span>
+              <span className="route-badge bg-subway text-white">2</span>
+              <span className="route-badge bg-traffic text-white">3</span>
+              <span className="route-badge bg-taxi text-asphalt">4</span>
+              <span className="ml-2 font-mono text-[10px] text-concrete/50">
+                ALL TRAINS LOCAL
+              </span>
+            </div>
             <Link
               href="/gift-card"
-              className="underline underline-offset-2 hover:text-forest"
+              className="mt-2 font-mono text-xs uppercase tracking-widest text-taxi underline underline-offset-4"
             >
-              Print gift card
+              Print gift card →
             </Link>
-          </p>
+          </div>
         </footer>
       </body>
     </html>

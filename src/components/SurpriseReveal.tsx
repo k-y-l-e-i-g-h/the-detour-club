@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { StampLabel } from "@/components/collage/StampLabel";
+import { StreetSign } from "@/components/arcade/StreetSign";
 import { places } from "@/data";
 import { getNeighborhoods } from "@/lib/filters";
 import { surprisePick } from "@/lib/recommendations";
+import { CATEGORY_ROUTE } from "@/lib/theme";
 import {
-  CATEGORY_LABELS,
   PRICE_LABELS,
   type Budget,
   type Place,
@@ -34,17 +34,18 @@ export function SurpriseReveal() {
       const next = surprisePick(places, filters) ?? surprisePick(places, {});
       setPick(next);
       setPhase("revealed");
-    }, 1200);
+    }, 1400);
   }
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="space-y-4 border-2 border-ink/15 bg-sand/30 p-5 md:p-8">
+      <div className="warning-panel space-y-4 p-5 md:p-6">
+        <p className="font-pixel text-[9px]">⚠ INSERT COIN TO CONTINUE</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block space-y-1.5">
-            <span className="label-caps">Budget (optional)</span>
+            <span className="label-caps !text-asphalt/70">Budget</span>
             <select
-              className="w-full border-2 border-ink/15 bg-paper px-3 py-2.5 text-sm"
+              className="w-full border-[3px] border-asphalt bg-white px-3 py-2.5 font-mono text-sm"
               value={budget}
               onChange={(e) => setBudget(e.target.value as Budget | "")}
             >
@@ -56,9 +57,9 @@ export function SurpriseReveal() {
             </select>
           </label>
           <label className="block space-y-1.5">
-            <span className="label-caps">Neighborhood (optional)</span>
+            <span className="label-caps !text-asphalt/70">Neighborhood</span>
             <select
-              className="w-full border-2 border-ink/15 bg-paper px-3 py-2.5 text-sm"
+              className="w-full border-[3px] border-asphalt bg-white px-3 py-2.5 font-mono text-sm"
               value={neighborhood}
               onChange={(e) => setNeighborhood(e.target.value)}
             >
@@ -74,39 +75,43 @@ export function SurpriseReveal() {
 
         <button
           type="button"
-          className="btn-primary w-full !py-4 !text-base"
+          className="btn-primary w-full !bg-traffic !outline-traffic !py-4 !text-base"
           onClick={reveal}
           disabled={phase === "shuffling"}
         >
           {phase === "shuffling"
-            ? "Shuffling the deck…"
-            : "I'm tired of making decisions."}
+            ? "SPINNING…"
+            : "I'M TIRED OF MAKING DECISIONS →"}
         </button>
       </div>
 
       <div className="relative mt-8 min-h-[280px]">
         {phase === "shuffling" ? (
           <div className="flex flex-col items-center justify-center gap-4 py-16">
-            <div className="relative h-40 w-32">
+            <div className="relative h-44 w-36">
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="absolute inset-0 animate-shuffle border-2 border-ink/20 bg-paper shadow-md"
+                  className="absolute inset-0 animate-shuffle border-4 border-asphalt bg-sign"
                   style={{
-                    animationDelay: `${i * 0.1}s`,
-                    transform: `rotate(${(i - 1) * 6}deg)`,
+                    animationDelay: `${i * 0.08}s`,
+                    transform: `rotate(${(i - 1) * 8}deg)`,
                   }}
-                />
+                >
+                  <div className="flex h-full items-center justify-center font-pixel text-[10px] text-taxi">
+                    ???
+                  </div>
+                </div>
               ))}
             </div>
-            <p className="font-serif text-xl italic text-ink/70">
-              Finding your sign…
+            <p className="font-pixel text-[10px] text-asphalt animate-blink">
+              FINDING YOUR SIGN…
             </p>
           </div>
         ) : null}
 
         {phase === "revealed" && pick ? (
-          <div className="animate-settle overflow-hidden border-2 border-ink bg-paper shadow-[8px_10px_0_rgba(52,79,67,0.2)]">
+          <div className="animate-pop overflow-hidden border-4 border-asphalt bg-white shadow-[8px_8px_0_#087443]">
             <div className="relative aspect-[16/10]">
               <Image
                 src={pick.imageUrl}
@@ -116,24 +121,22 @@ export function SurpriseReveal() {
                 sizes="(max-width: 768px) 100vw, 640px"
               />
               <div className="absolute left-3 top-3">
-                <StampLabel variant="coral" className="bg-paper">
-                  This is your sign
-                </StampLabel>
+                <StreetSign tone="yellow">★ THIS IS YOUR SIGN</StreetSign>
               </div>
             </div>
-            <div className="space-y-3 p-5 md:p-6">
-              <p className="label-caps text-forest">
-                {pick.neighborhood} · {CATEGORY_LABELS[pick.category]} ·{" "}
+            <div className="space-y-3 border-t-4 border-asphalt p-5 md:p-6">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-sign">
+                {pick.neighborhood} · {CATEGORY_ROUTE[pick.category].label} ·{" "}
                 {PRICE_LABELS[pick.priceLevel]}
               </p>
-              <h2 className="font-serif text-3xl md:text-4xl">{pick.name}</h2>
-              <p className="text-ink/75">{pick.whyWeLoveIt}</p>
+              <h2 className="font-display text-3xl md:text-4xl">{pick.name}</h2>
+              <p className="text-asphalt/75">{pick.whyWeLoveIt}</p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link href={`/places/${pick.slug}`} className="btn-primary">
-                  Accept
+                  ACCEPT →
                 </Link>
                 <button type="button" className="btn-secondary" onClick={reveal}>
-                  Try again
+                  TRY AGAIN
                 </button>
               </div>
             </div>
@@ -141,8 +144,8 @@ export function SurpriseReveal() {
         ) : null}
 
         {phase === "idle" ? (
-          <p className="py-10 text-center font-serif text-lg italic text-ink/50">
-            Optional filters above. Then hit the big button and trust the detour.
+          <p className="py-10 text-center font-mono text-sm uppercase tracking-widest text-asphalt/40">
+            Optional filters ↑ then smash the big button
           </p>
         ) : null}
       </div>

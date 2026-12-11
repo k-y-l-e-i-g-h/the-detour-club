@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { StampLabel } from "@/components/collage/StampLabel";
+import { PixelIcon } from "@/components/arcade/PixelIcon";
+import { StreetSign } from "@/components/arcade/StreetSign";
 import { SaveButton } from "@/components/SaveButton";
 import { ShareButton } from "@/components/ShareButton";
 import { quests } from "@/data";
-import { QUEST_TYPE_LABELS } from "@/lib/types";
+import { QUEST_ROUTE } from "@/lib/theme";
 
 type QuestPageProps = {
   params: Promise<{ slug: string }>;
@@ -19,17 +20,18 @@ export default async function QuestDetailPage({ params }: QuestPageProps) {
   const { slug } = await params;
   const quest = quests.find((q) => q.slug === slug);
   if (!quest) notFound();
+  const route = QUEST_ROUTE[quest.type];
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 md:px-6 md:py-14">
       <Link
         href="/side-quests"
-        className="text-sm font-semibold text-forest underline underline-offset-4"
+        className="font-mono text-xs font-bold uppercase tracking-widest text-traffic underline underline-offset-4"
       >
         ← All side quests
       </Link>
 
-      <div className="relative mt-5 aspect-[16/9] overflow-hidden border-2 border-ink/15">
+      <div className="relative mt-5 aspect-[16/9] overflow-hidden border-4 border-asphalt shadow-[6px_6px_0_#E94B35]">
         <Image
           src={quest.imageUrl}
           alt=""
@@ -38,30 +40,39 @@ export default async function QuestDetailPage({ params }: QuestPageProps) {
           sizes="(max-width: 768px) 100vw, 768px"
           priority
         />
+        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+          <span className={`border-2 border-white px-2 py-0.5 font-pixel text-[8px] ${route.color}`}>
+            {route.label}
+          </span>
+          <StreetSign tone="dark">
+            MISSION #{String(quest.number).padStart(3, "0")}
+          </StreetSign>
+        </div>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <StampLabel variant="coral">
-          Mission #{String(quest.number).padStart(3, "0")}
-        </StampLabel>
-        <span className="label-caps !inline">
-          {QUEST_TYPE_LABELS[quest.type]} · {quest.duration}
+        <span className="font-mono text-[10px] uppercase tracking-widest text-asphalt/50">
+          ⏱ {quest.duration}
         </span>
       </div>
 
-      <h1 className="mt-3 font-serif text-4xl md:text-5xl">{quest.title}</h1>
+      <h1 className="mt-3 font-display text-4xl leading-none md:text-5xl">
+        {quest.title}
+      </h1>
 
-      <div className="mt-6 border-2 border-dashed border-ink/20 bg-sand/30 p-5">
-        <p className="label-caps">Your mission</p>
-        <p className="mt-2 text-lg leading-relaxed text-ink/85">{quest.mission}</p>
+      <div className="mt-6 border-4 border-asphalt bg-taxi p-5 shadow-[4px_4px_0_#172923]">
+        <p className="font-pixel text-[8px]">YOUR MISSION</p>
+        <p className="mt-2 text-lg leading-relaxed text-asphalt">{quest.mission}</p>
       </div>
 
       <div className="mt-6">
         <p className="label-caps mb-3">Rules</p>
-        <ol className="space-y-2">
+        <ol className="space-y-3">
           {quest.rules.map((rule, i) => (
-            <li key={rule} className="flex gap-3 text-ink/80">
-              <span className="font-serif text-xl text-coral">{i + 1}.</span>
+            <li key={rule} className="flex gap-3 border-2 border-asphalt/15 bg-white px-3 py-2 text-asphalt/80">
+              <span className="font-pixel text-[10px] text-traffic">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <span>{rule}</span>
             </li>
           ))}
@@ -76,11 +87,15 @@ export default async function QuestDetailPage({ params }: QuestPageProps) {
         ))}
       </div>
 
-      <div className="mt-8 flex flex-wrap gap-3">
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-2 border-4 border-asphalt bg-sign px-4 py-3 text-white shadow-[4px_4px_0_#172923]">
+          <PixelIcon name="star" className="h-5 w-5 text-taxi" />
+          <span className="font-display text-sm tracking-wide">MISSION ACCEPTED</span>
+        </div>
         <SaveButton id={quest.id} type="quest" />
         <ShareButton title={quest.title} text={quest.mission} />
         <Link href="/surprise" className="btn-secondary">
-          Or surprise me instead
+          Or surprise me
         </Link>
       </div>
     </article>

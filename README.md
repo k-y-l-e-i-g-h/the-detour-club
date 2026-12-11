@@ -1,9 +1,9 @@
 # The Detour Club
 
-A curated NYC discovery guide with a collage aesthetic — Explore, Find a Plan, Surprise Me, Side Quests, and Saved.
+A playful NYC discovery game with subway/signage + arcade energy — Explore, Find a Plan, Deck Mode, Surprise Me, Side Quests, and Saved.
 
 **Tagline:** Take the long way. Find the good stuff.  
-**Headline:** What's the move?
+**Headline:** Where to next?
 
 ## Stack
 

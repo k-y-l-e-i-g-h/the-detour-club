@@ -16,6 +16,7 @@ type SaveButtonProps = {
 
 export function SaveButton({ id, type, className = "" }: SaveButtonProps) {
   const [saved, setSaved] = useState(false);
+  const [pop, setPop] = useState(false);
 
   useEffect(() => {
     setSaved(type === "place" ? isPlaceSaved(id) : isQuestSaved(id));
@@ -24,14 +25,18 @@ export function SaveButton({ id, type, className = "" }: SaveButtonProps) {
   return (
     <button
       type="button"
-      className={`btn-secondary ${className}`}
+      className={`btn-secondary ${pop ? "animate-pop" : ""} ${className}`}
       onClick={() => {
         const next =
           type === "place" ? toggleSavedPlace(id) : toggleSavedQuest(id);
         setSaved(next);
+        if (next) {
+          setPop(true);
+          window.setTimeout(() => setPop(false), 400);
+        }
       }}
     >
-      {saved ? "Saved ✓" : "Save"}
+      {saved ? "★ SAVED" : "☆ SAVE"}
     </button>
   );
 }

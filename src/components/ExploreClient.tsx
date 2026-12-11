@@ -1,16 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { RouteBadge } from "@/components/arcade/RouteBadge";
+import { StreetSign } from "@/components/arcade/StreetSign";
 import { PlaceCard } from "@/components/PlaceCard";
-import { StampLabel } from "@/components/collage/StampLabel";
 import { collections, places } from "@/data";
-import {
-  CATEGORY_LABELS,
-  type Place,
-  type PlaceCategory,
-} from "@/lib/types";
+import { CATEGORY_ROUTE } from "@/lib/theme";
+import { type Place, type PlaceCategory } from "@/lib/types";
 
-const CATEGORIES = Object.keys(CATEGORY_LABELS) as PlaceCategory[];
+const CATEGORIES = Object.keys(CATEGORY_ROUTE) as PlaceCategory[];
 
 type ExploreClientProps = {
   initialCategory?: string;
@@ -46,37 +44,50 @@ export function ExploreClient({
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           type="button"
-          className={`stamp-chip ${category === "all" && !collectionSlug ? "!border-forest !bg-sand" : ""}`}
+          className={`flex items-center gap-2 border-2 border-asphalt px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase shadow-[2px_2px_0_#172923] ${
+            category === "all" && !collectionSlug
+              ? "bg-sign text-white"
+              : "bg-white"
+          }`}
           onClick={() => {
             setCategory("all");
             setCollectionSlug("");
           }}
         >
-          All
+          ALL LINES
         </button>
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`stamp-chip ${category === cat ? "!border-forest !bg-sand" : ""}`}
-            onClick={() => {
-              setCategory(cat);
-              setCollectionSlug("");
-            }}
-          >
-            {CATEGORY_LABELS[cat]}
-          </button>
-        ))}
+        {CATEGORIES.map((cat) => {
+          const route = CATEGORY_ROUTE[cat];
+          const on = category === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              className={`flex items-center gap-2 border-2 border-asphalt px-2 py-1.5 shadow-[2px_2px_0_#172923] ${
+                on ? "bg-taxi" : "bg-white"
+              }`}
+              onClick={() => {
+                setCategory(cat);
+                setCollectionSlug("");
+              }}
+            >
+              <RouteBadge letter={route.letter} size="sm" className={route.color} />
+              <span className="font-mono text-[10px] font-bold uppercase">
+                {route.short}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {activeCollection ? (
-        <div className="mb-6 border-l-4 border-coral bg-sand/40 px-4 py-3">
-          <StampLabel variant="coral">Collection</StampLabel>
-          <h2 className="mt-2 font-serif text-2xl">{activeCollection.title}</h2>
-          <p className="text-sm text-ink/70">{activeCollection.description}</p>
+        <div className="mb-6 border-4 border-asphalt bg-subway px-4 py-3 text-white shadow-[4px_4px_0_#172923]">
+          <StreetSign tone="yellow">COLLECTION</StreetSign>
+          <h2 className="mt-2 font-display text-2xl">{activeCollection.title}</h2>
+          <p className="text-sm text-white/80">{activeCollection.description}</p>
           <button
             type="button"
-            className="mt-2 text-sm font-semibold text-forest underline"
+            className="mt-2 font-mono text-xs font-bold uppercase text-taxi underline"
             onClick={() => setCollectionSlug("")}
           >
             Clear collection
@@ -90,15 +101,16 @@ export function ExploreClient({
             <PlaceCard
               key={place.id}
               place={place}
-              rotate={((i % 3) - 1) * 0.9}
+              rotate={((i % 3) - 1) * 0.5}
             />
           ))}
         </div>
       ) : (
-        <div className="border-2 border-dashed border-ink/20 px-5 py-12 text-center">
-          <p className="font-serif text-2xl">No places in this view yet.</p>
-          <p className="mt-2 text-sm text-ink/60">
-            Try another category — or clear the collection filter.
+        <div className="border-4 border-dashed border-asphalt bg-concrete px-5 py-12 text-center">
+          <p className="font-pixel text-[10px] text-traffic">NO MATCHES</p>
+          <p className="mt-3 font-display text-2xl">Wrong turn.</p>
+          <p className="mt-2 text-sm text-asphalt/60">
+            Try another line — or clear the collection filter.
           </p>
         </div>
       )}

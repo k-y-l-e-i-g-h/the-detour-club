@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GiftCardPrint } from "@/components/GiftCardPrint";
 import { PrintButton } from "@/components/PrintButton";
+import { StreetSign } from "@/components/arcade/StreetSign";
 import { generateSiteQrDataUrl, getSiteUrl } from "@/lib/qr";
 
 export default async function GiftCardPage() {
@@ -12,9 +13,11 @@ export default async function GiftCardPage() {
     <div className="mx-auto max-w-3xl px-4 py-10 md:px-6">
       <div className="print-hidden mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="label-caps">Giver tools</p>
-          <h1 className="font-serif text-3xl">Printable gift card</h1>
-          <p className="mt-1 text-sm text-ink/65">
+          <StreetSign tone="green">GIVER TOOLS</StreetSign>
+          <h1 className="mt-3 font-display text-3xl leading-none">
+            PRINTABLE GIFT CARD
+          </h1>
+          <p className="mt-2 text-sm text-asphalt/65">
             Print this page, trim if you like, tuck it in an envelope.
           </p>
         </div>
@@ -32,10 +35,8 @@ export default async function GiftCardPage() {
         passwordHint={passwordHint}
       />
 
-      <p className="print-hidden mt-6 text-center text-xs text-ink/50">
-        Set <code className="bg-sand px-1">NEXT_PUBLIC_SITE_URL</code> to your
-        live Vercel URL so the QR points at production. Password comes from{" "}
-        <code className="bg-sand px-1">SITE_PASSWORD</code>.
+      <p className="print-hidden mt-6 text-center font-mono text-[10px] uppercase tracking-widest text-asphalt/50">
+        Set NEXT_PUBLIC_SITE_URL for production QR · password from SITE_PASSWORD
       </p>
     </div>
   );

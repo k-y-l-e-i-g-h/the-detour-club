@@ -1,9 +1,8 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { StampLabel } from "@/components/collage/StampLabel";
-import { Suspense } from "react";
+import { StreetSign } from "@/components/arcade/StreetSign";
 
 function LoginForm() {
   const router = useRouter();
@@ -24,7 +23,7 @@ function LoginForm() {
     });
     setLoading(false);
     if (!res.ok) {
-      setError("That's not it. Try again.");
+      setError("WRONG PASSWORD. TRY AGAIN.");
       return;
     }
     router.replace(next);
@@ -34,11 +33,13 @@ function LoginForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="w-full max-w-md border-2 border-ink/15 bg-paper p-6 shadow-[8px_10px_0_rgba(52,79,67,0.18)] md:p-8"
+      className="w-full max-w-md border-4 border-asphalt bg-white p-6 shadow-[8px_8px_0_#087443] md:p-8"
     >
-      <StampLabel variant="forest">Members only-ish</StampLabel>
-      <h1 className="mt-4 font-serif text-4xl leading-none">the detour club.</h1>
-      <p className="mt-3 text-sm text-ink/70">
+      <StreetSign tone="yellow">MEMBERS ONLY-ISH</StreetSign>
+      <h1 className="mt-4 font-display text-3xl leading-none text-sign">
+        THE DETOUR CLUB
+      </h1>
+      <p className="mt-3 text-sm text-asphalt/70">
         Enter the password from your gift card to get in.
       </p>
       <label className="mt-6 block space-y-2">
@@ -47,14 +48,16 @@ function LoginForm() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full border-2 border-ink/20 bg-sand/30 px-3 py-3 outline-none focus:border-forest"
+          className="w-full border-4 border-asphalt bg-concrete px-3 py-3 font-mono outline-none focus:bg-taxi/40"
           autoFocus
           required
         />
       </label>
-      {error ? <p className="mt-3 text-sm text-coral">{error}</p> : null}
+      {error ? (
+        <p className="mt-3 font-pixel text-[9px] text-traffic">{error}</p>
+      ) : null}
       <button type="submit" className="btn-primary mt-5 w-full" disabled={loading}>
-        {loading ? "Checking…" : "Let me in"}
+        {loading ? "CHECKING…" : "LET ME IN →"}
       </button>
     </form>
   );
@@ -62,8 +65,12 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
-      <Suspense fallback={<div className="text-ink/50">Loading…</div>}>
+    <div className="flex min-h-[80vh] items-center justify-center bg-[linear-gradient(90deg,#087443_0_12px,transparent_12px),linear-gradient(#087443_0_12px,transparent_12px)] bg-[length:48px_48px] px-4 py-12">
+      <Suspense
+        fallback={
+          <div className="font-pixel text-[10px] text-asphalt/50">LOADING…</div>
+        }
+      >
         <LoginForm />
       </Suspense>
     </div>

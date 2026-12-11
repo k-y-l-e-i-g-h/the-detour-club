@@ -27,8 +27,8 @@ export function ShareButton({ title, text, className = "" }: ShareButtonProps) {
   }
 
   return (
-    <button type="button" className={`btn-secondary ${className}`} onClick={share}>
-      {copied ? "Link copied" : "Share"}
+    <button type="button" className={`stamp-chip ${className}`} onClick={share}>
+      {copied ? "LINK COPIED" : "SHARE →"}
     </button>
   );
 }

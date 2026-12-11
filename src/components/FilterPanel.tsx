@@ -10,8 +10,8 @@ type FilterPanelProps = {
   onLucky: () => void;
 };
 
-const selectClass =
-  "w-full border-2 border-ink/15 bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-forest";
+const CHIP =
+  "border-2 border-asphalt bg-white px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-wide shadow-[2px_2px_0_#172923] transition hover:bg-taxi data-[on=true]:bg-sign data-[on=true]:text-white";
 
 export function FilterPanel({
   neighborhoods,
@@ -25,50 +25,121 @@ export function FilterPanel({
   }
 
   return (
-    <div className="relative border-2 border-dashed border-ink/20 bg-sand/40 p-4 md:p-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <label className="block space-y-1.5">
-          <span className="label-caps">What are you in the mood for?</span>
-          <select
-            className={selectClass}
-            value={value.mood ?? ""}
-            onChange={(e) => update("mood", e.target.value as PlanFilters["mood"])}
-          >
-            <option value="">Any mood</option>
-            <option value="chill">Chill</option>
-            <option value="lively">Lively</option>
-            <option value="romantic">Romantic</option>
-            <option value="adventurous">Adventurous</option>
-            <option value="cultural">Cultural</option>
-          </select>
-        </label>
+    <div className="border-4 border-asphalt bg-concrete p-4 shadow-[6px_6px_0_#1769AA] md:p-6">
+      <p className="mb-4 font-pixel text-[9px] text-subway">SET YOUR FILTERS</p>
+
+      <div className="space-y-5">
+        <fieldset>
+          <legend className="label-caps mb-2">Mood</legend>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["", "Any"],
+                ["chill", "Chill"],
+                ["lively", "Lively"],
+                ["romantic", "Romantic"],
+                ["adventurous", "Adventure"],
+                ["cultural", "Culture"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id || "any-mood"}
+                type="button"
+                data-on={String((value.mood || "") === id)}
+                className={CHIP}
+                onClick={() => update("mood", id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="label-caps mb-2">Activity</legend>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["", "Anything"],
+                ["eat", "Eat"],
+                ["drink", "Drink"],
+                ["explore", "Explore"],
+                ["shop", "Shop"],
+                ["experience", "Experience"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id || "any-act"}
+                type="button"
+                data-on={String((value.activity || "") === id)}
+                className={CHIP}
+                onClick={() => update("activity", id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="label-caps mb-2">Budget</legend>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["flexible", "Flexible"],
+                ["free", "Free"],
+                ["under15", "<$15"],
+                ["under25", "<$25"],
+                ["under50", "<$50"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                data-on={String((value.budget || "flexible") === id)}
+                className={CHIP}
+                onClick={() => update("budget", id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend className="label-caps mb-2">Who&apos;s coming?</legend>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["", "Anyone"],
+                ["solo", "Solo"],
+                ["date", "Date"],
+                ["friends", "Friends"],
+                ["family", "Family"],
+                ["visitors", "Visitors"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id || "anyone"}
+                type="button"
+                data-on={String((value.occasion || "") === id)}
+                className={CHIP}
+                onClick={() => update("occasion", id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
 
         <label className="block space-y-1.5">
-          <span className="label-caps">What do you want to do?</span>
+          <span className="label-caps">Neighborhood</span>
           <select
-            className={selectClass}
-            value={value.activity ?? ""}
-            onChange={(e) =>
-              update("activity", e.target.value as PlanFilters["activity"])
-            }
-          >
-            <option value="">Anything</option>
-            <option value="eat">Eat</option>
-            <option value="drink">Drink</option>
-            <option value="explore">Explore</option>
-            <option value="shop">Shop</option>
-            <option value="experience">Experience</option>
-          </select>
-        </label>
-
-        <label className="block space-y-1.5">
-          <span className="label-caps">Where?</span>
-          <select
-            className={selectClass}
+            className="w-full border-[3px] border-asphalt bg-white px-3 py-3 font-mono text-sm outline-none focus:bg-taxi/30"
             value={value.neighborhood ?? ""}
             onChange={(e) => update("neighborhood", e.target.value)}
           >
-            <option value="">Anywhere</option>
+            <option value="">Anywhere in NYC</option>
             {neighborhoods.map((n) => (
               <option key={n} value={n}>
                 {n}
@@ -76,64 +147,14 @@ export function FilterPanel({
             ))}
           </select>
         </label>
-
-        <label className="block space-y-1.5">
-          <span className="label-caps">Budget?</span>
-          <select
-            className={selectClass}
-            value={value.budget ?? ""}
-            onChange={(e) =>
-              update("budget", e.target.value as PlanFilters["budget"])
-            }
-          >
-            <option value="flexible">Flexible</option>
-            <option value="free">Free</option>
-            <option value="under15">Under $15</option>
-            <option value="under25">Under $25</option>
-            <option value="under50">Under $50</option>
-          </select>
-        </label>
-
-        <label className="block space-y-1.5">
-          <span className="label-caps">Who&apos;s coming?</span>
-          <select
-            className={selectClass}
-            value={value.occasion ?? ""}
-            onChange={(e) =>
-              update("occasion", e.target.value as PlanFilters["occasion"])
-            }
-          >
-            <option value="">Anyone</option>
-            <option value="solo">Solo</option>
-            <option value="date">Date</option>
-            <option value="friends">Friends</option>
-            <option value="family">Family</option>
-            <option value="visitors">Visitors</option>
-          </select>
-        </label>
-
-        <label className="block space-y-1.5">
-          <span className="label-caps">When?</span>
-          <select
-            className={selectClass}
-            value={value.when ?? ""}
-            onChange={(e) => update("when", e.target.value as PlanFilters["when"])}
-          >
-            <option value="">Whenever</option>
-            <option value="now">Now</option>
-            <option value="afternoon">Afternoon</option>
-            <option value="evening">Evening</option>
-            <option value="weekend">Weekend</option>
-          </select>
-        </label>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" className="btn-primary" onClick={onSubmit}>
-          Show me options
+          SHOW OPTIONS →
         </button>
         <button type="button" className="btn-secondary" onClick={onLucky}>
-          I&apos;m feeling lucky
+          ★ I&apos;M FEELING LUCKY
         </button>
       </div>
     </div>
