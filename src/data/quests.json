@@ -1,0 +1,162 @@
+[
+  {
+    "id": "quest-01",
+    "slug": "twenty-dollar-food-crawl",
+    "number": 12,
+    "title": "The $20 Food Crawl",
+    "type": "food",
+    "duration": "30–60 min",
+    "mission": "Find three different things to eat in one neighborhood, spending no more than $20 total.",
+    "rules": [
+      "No chains.",
+      "At least one place you've never tried.",
+      "Everyone votes on the winner."
+    ],
+    "tags": ["Under $20", "Friends", "Food"],
+    "imageUrl": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80"
+  },
+  {
+    "id": "quest-02",
+    "slug": "bridge-and-back",
+    "number": 3,
+    "title": "Bridge & Back",
+    "type": "neighborhood",
+    "duration": "60–90 min",
+    "mission": "Walk across a bridge you've never crossed on foot. Stop for one photo that isn't the skyline.",
+    "rules": [
+      "No taxis or bikes for the crossing.",
+      "Pick a detail: a door, a sign, a stranger's dog.",
+      "End with something cheap and cold to drink."
+    ],
+    "tags": ["Outdoors", "Free", "Visitors"],
+    "imageUrl": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80"
+  },
+  {
+    "id": "quest-03",
+    "slug": "stranger-playlist",
+    "number": 7,
+    "title": "The Stranger Playlist",
+    "type": "social",
+    "duration": "45–90 min",
+    "mission": "Ask three strangers for one song recommendation. Build a mini playlist before your next stop.",
+    "rules": [
+      "Be polite. Accept no as an answer.",
+      "Write the songs down somewhere real.",
+      "Play the full playlist on the way home."
+    ],
+    "tags": ["Social", "Adventurous", "Friends"],
+    "imageUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"
+  },
+  {
+    "id": "quest-04",
+    "slug": "two-stop-date",
+    "number": 18,
+    "title": "The Two-Stop Date",
+    "type": "date",
+    "duration": "2–3 hrs",
+    "mission": "Plan a date with exactly two stops: one unexpected, one classic. No restaurants that require a three-week wait.",
+    "rules": [
+      "At least one stop must be free or under $15.",
+      "Phones face-down for 30 continuous minutes.",
+      "End somewhere with a view, even a humble one."
+    ],
+    "tags": ["Date", "Romantic", "Evening"],
+    "imageUrl": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80"
+  },
+  {
+    "id": "quest-05",
+    "slug": "thrift-ten",
+    "number": 5,
+    "title": "The $10 Thrift Challenge",
+    "type": "budget",
+    "duration": "45–75 min",
+    "mission": "Find the most ridiculous (or wonderful) object you can for $10 or less.",
+    "rules": [
+      "One purchase max.",
+      "Justify your choice in one sentence.",
+      "If shopping with friends, crown a winner."
+    ],
+    "tags": ["Budget", "Shopping", "Funny"],
+    "imageUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80"
+  },
+  {
+    "id": "quest-06",
+    "slug": "wrong-train",
+    "number": 21,
+    "title": "Take the Wrong Train",
+    "type": "chaos",
+    "duration": "90–120 min",
+    "mission": "Ride one stop past your usual destination. Get off. Find something interesting within a 10-minute walk.",
+    "rules": [
+      "No checking Yelp until you've walked five minutes.",
+      "Talk to one person who works nearby.",
+      "Document one thing you'd come back for."
+    ],
+    "tags": ["Chaos", "Explore", "Solo-friendly"],
+    "imageUrl": "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=800&q=80"
+  },
+  {
+    "id": "quest-07",
+    "slug": "bookstore-oracle",
+    "number": 9,
+    "title": "Bookstore Oracle",
+    "type": "neighborhood",
+    "duration": "30–60 min",
+    "mission": "Walk into an independent bookstore. Ask for a recommendation without naming a genre. Buy it if you can.",
+    "rules": [
+      "No browsing first — talk to a human.",
+      "Read the first page somewhere nearby.",
+      "Tell a friend about it within 24 hours."
+    ],
+    "tags": ["Books", "Solo", "Cultural"],
+    "imageUrl": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80"
+  },
+  {
+    "id": "quest-08",
+    "slug": "golden-hour-detour",
+    "number": 14,
+    "title": "Golden Hour Detour",
+    "type": "date",
+    "duration": "45–75 min",
+    "mission": "Be somewhere with a view 20 minutes before sunset. No plan B — commit to the weather.",
+    "rules": [
+      "Arrive early enough to claim a spot.",
+      "Bring one snack to share.",
+      "Take one photo that includes neither of you."
+    ],
+    "tags": ["Sunset", "Date", "Free"],
+    "imageUrl": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80"
+  },
+  {
+    "id": "quest-09",
+    "slug": "compliment-crawl",
+    "number": 2,
+    "title": "The Compliment Crawl",
+    "type": "social",
+    "duration": "30–45 min",
+    "mission": "Give three sincere compliments to strangers or staff before you order your next drink.",
+    "rules": [
+      "No sarcasm.",
+      "Compliments must be specific.",
+      "One of them must be to someone working."
+    ],
+    "tags": ["Social", "Friends", "Feel-good"],
+    "imageUrl": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80"
+  },
+  {
+    "id": "quest-10",
+    "slug": "museum-sprint",
+    "number": 11,
+    "title": "Museum Sprint",
+    "type": "budget",
+    "duration": "60–90 min",
+    "mission": "Pick one museum. See only five works — slowly. Leave before you're tired.",
+    "rules": [
+      "No more than five pieces.",
+      "Spend at least three minutes with each.",
+      "Name a favorite out loud on the way out."
+    ],
+    "tags": ["Culture", "Mindful", "Indoor"],
+    "imageUrl": "https://images.unsplash.com/photo-1577083552431-6e5fd01988f7?w=800&q=80"
+  }
+]

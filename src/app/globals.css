@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3ede3;
+  --sand: #e5dfd2;
+  --forest: #344f43;
+  --coral: #d77c55;
+  --mustard: #c4a35a;
+  --ink: #252b29;
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-forest: var(--forest);
+  --color-coral: var(--coral);
+  --color-mustard: var(--mustard);
+  --color-ink: var(--ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-dm-serif);
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(37, 43, 41, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, #f7f2ea 0%, #f3ede3 40%, #efe7da 100%);
+  background-size:
+    18px 18px,
+    auto;
+  color: var(--ink);
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-dm-serif), ui-serif, Georgia, serif;
+}
+
+.label-caps {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--forest);
+  color: var(--paper);
+  padding: 0.7rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(37, 43, 41, 0.2);
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(37, 43, 41, 0.25);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  padding: 0.65rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--forest);
+  background: var(--sand);
+}
+
+.stamp-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  background: color-mix(in srgb, var(--paper) 85%, white);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.stamp-chip:hover {
+  background: var(--sand);
+  border-color: var(--coral);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes shuffle-card {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(10px) rotate(5deg);
+  }
+}
+
+.animate-settle {
+  animation: settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-settle-delay {
+  animation: settle 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.animate-shuffle {
+  animation: shuffle-card 0.45s ease-in-out infinite;
+}
+
+.gift-card {
+  width: 100%;
+  max-width: 640px;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .print-hidden,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .gift-card {
+    box-shadow: none !important;
+    max-width: none;
+    width: 6in;
+    min-height: 4in;
+    break-inside: avoid;
+  }
+}

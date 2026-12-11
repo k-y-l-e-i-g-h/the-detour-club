@@ -1,0 +1,56 @@
+[
+  {
+    "id": "col-01",
+    "slug": "brooklyn-secrets",
+    "title": "Brooklyn's best-kept secrets",
+    "description": "Quieter corners and local favorites worth the detour.",
+    "placeIds": ["place-12", "place-06", "place-07", "place-16"],
+    "imageUrl": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80",
+    "rotate": -2
+  },
+  {
+    "id": "col-02",
+    "slug": "under-25",
+    "title": "Under $25 in NYC",
+    "description": "Proof that a good time doesn't require a reservation and a second mortgage.",
+    "placeIds": ["place-14", "place-01", "place-04", "place-05", "place-18"],
+    "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
+    "rotate": 1.5
+  },
+  {
+    "id": "col-03",
+    "slug": "first-date",
+    "title": "A very good first date",
+    "description": "Places that invite conversation without forcing a performance.",
+    "placeIds": ["place-01", "place-07", "place-08", "place-19"],
+    "imageUrl": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=80",
+    "rotate": -1
+  },
+  {
+    "id": "col-04",
+    "slug": "rainy-day",
+    "title": "Rainy day rescue",
+    "description": "Indoor plans that still feel like an adventure.",
+    "placeIds": ["place-04", "place-08", "place-13", "place-15"],
+    "imageUrl": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80",
+    "rotate": 2
+  },
+  {
+    "id": "col-05",
+    "slug": "cross-the-bridge",
+    "title": "Places worth crossing the bridge for",
+    "description": "Manhattan-to-Brooklyn (and back) motivation.",
+    "placeIds": ["place-02", "place-03", "place-20", "place-10"],
+    "imageUrl": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80",
+    "rotate": -1.5
+  },
+  {
+    "id": "col-06",
+    "slug": "friends-visiting",
+    "title": "Your friends are visiting. Now what?",
+    "description": "Crowd-pleasers that still have personality.",
+    "placeIds": ["place-20", "place-05", "place-04", "place-09", "place-11"],
+    "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
+    "rotate": 1
+  }
+]
